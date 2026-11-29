@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Uma cidade fortificada ao entardecer, com torres, muralhas e uma moeda de ouro em primeiro plano.">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="62%">
+      <stop offset="0" stop-color="#a02f4c" stop-opacity=".42"/>
+      <stop offset=".55" stop-color="#6e2339" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#130a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e7c4"/>
+      <stop offset="1" stop-color="#a98a66"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1626"/>
+      <stop offset="1" stop-color="#150c15"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="#130a12"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <g fill="none" stroke="#c9a77c" stroke-opacity=".22" stroke-width="1">
+    <circle cx="400" cy="270" r="214"/>
+    <circle cx="400" cy="270" r="168" stroke-dasharray="3 7"/>
+    <path d="M400 30v480M160 270h480"/>
+  </g>
+  <g fill="#e6cfa6" opacity=".75">
+    <circle cx="150" cy="96" r="2"/><circle cx="214" cy="150" r="1.6"/><circle cx="640" cy="110" r="2.2"/>
+    <circle cx="700" cy="190" r="1.6"/><circle cx="96" cy="230" r="1.6"/><circle cx="560" cy="64" r="1.6"/>
+  </g>
+  <g stroke="#e6cfa6" stroke-opacity=".85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- muralha -->
+    <path d="M70 430V332h86v98M70 332h12v-14h18v14h14v-14h18v14h14" fill="url(#wall)"/>
+    <path d="M644 430V332h86v98M644 332h12v-14h18v14h14v-14h18v14h14" fill="url(#wall)"/>
+    <path d="M156 430V292h488v138" fill="url(#wall)"/>
+    <path d="M156 292h28v-18h30v18h30v-18h30v18h30v-18h30v18h30v-18h30v18h30v-18h30v18h30v-18h30v18h30v-18h20v18" fill="none"/>
+    <!-- torre central -->
+    <path d="M330 430V190h140v240" fill="#1f111d"/>
+    <path d="M330 190h24v-24h24v24h44v-24h24v24h24" fill="none"/>
+    <path d="M400 166V92l56 20-56 20" fill="#a02f4c" fill-opacity=".7"/>
+    <path d="M368 430v-52a32 32 0 0 1 64 0v52" fill="#0d070d"/>
+    <path d="M360 236v34M440 236v34" />
+    <!-- torres menores -->
+    <path d="M230 430V250h50v180" fill="#1f111d"/>
+    <path d="M520 430V250h50v180" fill="#1f111d"/>
+    <path d="M214 250h82l-41-46Z M504 250h82l-41-46Z" fill="#6e2339" fill-opacity=".8"/>
+    <path d="M250 296v22M550 296v22" />
+  </g>
+  <path d="M40 430h720" stroke="#c9a77c" stroke-opacity=".5" stroke-width="2"/>
+  <g stroke="#c9a77c" stroke-opacity=".3" stroke-width="1.5" fill="none">
+    <path d="M70 452h660"/><path d="M110 476h580" stroke-dasharray="4 8"/>
+  </g>
+  <!-- moeda -->
+  <g>
+    <circle cx="400" cy="522" r="40" fill="url(#gold)" stroke="#f6e7c4" stroke-width="2"/>
+    <circle cx="400" cy="522" r="30" fill="none" stroke="#5a3b24" stroke-opacity=".75" stroke-width="2"/>
+    <path d="M385 534h30V516h-30Z M385 510h8v6h-8Z M396 510h8v6h-8Z M407 510h8v6h-8Z" fill="#5a3b24" fill-opacity=".85"/>
+  </g>
+  <rect x="10" y="10" width="780" height="580" fill="none" stroke="#c9a77c" stroke-opacity=".28"/>
+  <rect x="18" y="18" width="764" height="564" fill="none" stroke="#c9a77c" stroke-opacity=".12"/>
+</svg>

@@ -1317,3 +1317,33 @@
 }
 .runomancia-credit p { margin: 0; }
 .runomancia-credit p + p { margin-top: 8px; font-style: italic; }
+
+/* Emblema do cabeçalho de Regras da Casa (padrão temático do site) */
+.book-emblem--regras {
+  background:
+    radial-gradient(circle at 50% 54%, rgba(201, 167, 124, .16), transparent 42%),
+    radial-gradient(circle at 24% 18%, rgba(160, 47, 76, .24), transparent 28%),
+    linear-gradient(145deg, rgba(42, 22, 35, .96), rgba(13, 8, 16, .98));
+}
+.book-emblem__rules {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: rgba(160, 47, 76, .2);
+  stroke: rgba(230, 207, 166, .82);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 0 5px rgba(201, 167, 124, .14));
+  transition: filter .35s;
+}
+.book-emblem__rules path { vector-effect: non-scaling-stroke; }
+.book-emblem__rules path[opacity] { fill: none; }
+.book-emblem__rules .rules-ribbon { fill: rgba(160, 47, 76, .5); }
+.book-emblem__rules .rules-spark { fill: none; stroke: rgba(230, 207, 166, .9); }
+.book-emblem__rules circle { fill: var(--gold-bright); stroke: var(--gold-bright); }
+.intro-art-content:hover .book-emblem__rules,
+.intro-art-content:focus-within .book-emblem__rules { filter: drop-shadow(0 0 10px rgba(201, 167, 124, .38)); }

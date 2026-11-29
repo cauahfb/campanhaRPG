@@ -18,6 +18,7 @@ const rules = [
   { slug: "conjuracao-em-circulo", title: "Conjuração em Círculo", category: "Magia", description: "Vários conjuradores unem suas capacidades para modificar uma única magia.", image: "/images/regras/apresentacao/conjuracao-em-circulo.png" },
   { slug: "tutores", title: "Tutores", category: "Progressão", description: "Aprenda técnicas exclusivas, características e talentos com mestres experientes.", image: "/images/regras/apresentacao/tutores.png" },
   { slug: "transfiguracao-inerte", title: "Transfiguração Inerte", category: "Sistemas especiais", description: "Transformações profundas podem alterar a classe, a raça, a identidade e a própria essência de um personagem.", image: "/images/regras/apresentacao/transfiguracao-inerte.png" },
+  { slug: "dominios-urbanos", title: "Domínios Urbanos", category: "Sistemas especiais", description: "Administre cidades e reinos: tesouro, obras, facções e eventos mensais próprios de cada cidade.", image: "/images/regras/apresentacao/dominios-urbanos.png" },
   { slug: "upcasting", title: "Upcasting", category: "Magia", description: "Regra em avaliação para aprovação.", image: "/images/regras/apresentacao/upcasting.png" },
 ];
 
@@ -37,7 +38,19 @@ const categories = ["Todas", "Magia", "Combate", "Recursos", "Equipamentos", "Al
       meta={[`${rules.length} REGRAS DISPONÍVEIS`, "D&D 5ª EDIÇÃO · ADAPTAÇÕES DA CAMPANHA"]}
     >
       <div slot="art" class="intro-art-content">
-        <div class="book-emblem"></div>
+        <div class="book-emblem book-emblem--regras">
+          <svg class="book-emblem__rules" viewBox="0 0 112 148" aria-hidden="true">
+            <path d="M30 72 56 46l26 26" />
+            <path d="M56 52l4 6-4 6-4-6Z" />
+            <path d="M16 110V72c13-4 28-3 40 4 12-7 27-8 40-4v38c-13-4-28-3-40 4-12-7-27-8-40-4Z" />
+            <path d="M56 76v38" />
+            <path d="M24 84c8-1 16 0 26 3M24 93c8-1 16 0 26 3M24 102c8-1 16 0 26 3" opacity=".75" />
+            <path d="M88 84c-8-1-16 0-26 3M88 93c-8-1-16 0-26 3M88 102c-8-1-16 0-26 3" opacity=".75" />
+            <path class="rules-ribbon" d="M50 114v14l6-5 6 5v-14" />
+            <circle cx="56" cy="94" r="2.5" />
+            <path class="rules-spark" d="M24 36v8M20 40h8M90 34v6M87 37h6M96 56v5M93.5 58.5h5" />
+          </svg>
+        </div>
         <span>Conhecimento · Acordos · Consequências</span>
       </div>
     </SectionIntro>

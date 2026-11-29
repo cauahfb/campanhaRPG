@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Regiões e Localidades — emblema do cabeçalho e atalhos para as ferramentas
+   do mundo (Domínios Urbanos). Usa os tokens de global.css.
+   ========================================================================== */
+
+.book-emblem--regioes {
+  background:
+    radial-gradient(circle at 50% 54%, rgba(201, 167, 124, .15), transparent 42%),
+    radial-gradient(circle at 78% 22%, rgba(160, 47, 76, .24), transparent 28%),
+    linear-gradient(145deg, rgba(42, 22, 35, .96), rgba(13, 8, 16, .98));
+}
+.book-emblem__map {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+  fill: rgba(160, 47, 76, .22);
+  stroke: rgba(230, 207, 166, .82);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 0 5px rgba(201, 167, 124, .14));
+  transition: filter .35s;
+}
+.book-emblem__map path { vector-effect: non-scaling-stroke; }
+.book-emblem__map .map-fill { fill: none; stroke: rgba(201, 167, 124, .5); stroke-dasharray: 2 4; }
+.book-emblem__map .map-spark { fill: none; stroke: rgba(230, 207, 166, .9); }
+.book-emblem__map circle { fill: var(--gold-bright); stroke: var(--gold-bright); }
+.intro-art-content:hover .book-emblem__map,
+.intro-art-content:focus-within .book-emblem__map { filter: drop-shadow(0 0 10px rgba(201, 167, 124, .38)); }
+
+/* ---------- Atalho: Domínios Urbanos ---------- */
+.regioes-tools { margin-top: 12px; }
+.regioes-tools__head { display: grid; gap: 6px; margin-bottom: 18px; }
+.regioes-tools__head .section-kicker {
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+.regioes-tools__head h2 {
+  margin: 0;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 500;
+}
+
+.regioes-feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(22px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse 30rem 14rem at 92% 0%, rgba(110, 35, 57, .34), transparent 70%),
+    linear-gradient(150deg, #1d111b 0%, #140b14 60%, #0e080f 100%);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .38), inset 0 0 0 5px rgba(7, 5, 9, .28), inset 0 0 0 6px var(--line-soft);
+}
+.regioes-feature__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+  background: radial-gradient(circle, rgba(160, 47, 76, .22), transparent 70%);
+}
+.regioes-feature__art svg {
+  width: 52px;
+  height: 52px;
+  transform: rotate(-45deg);
+  fill: rgba(160, 47, 76, .3);
+  stroke: var(--gold-bright);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(201, 167, 124, .3));
+}
+.regioes-feature__copy { min-width: 0; }
+.regioes-feature__eyebrow {
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+.regioes-feature h3 {
+  margin: 6px 0 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.regioes-feature p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+
+.regioes-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 24px;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--wine), var(--plum));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.regioes-button:hover,
+.regioes-button:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45), 0 0 28px rgba(160, 47, 76, .3);
+}
+.regioes-button span[aria-hidden] { transition: transform .3s var(--ease); }
+.regioes-button:hover span[aria-hidden] { transform: translateX(4px); }
+
+@media (max-width: 860px) {
+  .regioes-feature { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 22px; }
+  .regioes-feature__art { margin: 14px 14px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .regioes-button, .regioes-button span[aria-hidden] { transition: none; }
+}

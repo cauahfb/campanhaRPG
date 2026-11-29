@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import { DOMINIOS_URBANOS_SUPABASE } from "../../data/dominios-urbanos";
+import "../../styles/dominios-urbanos.css";
+
+const config = { url: DOMINIOS_URBANOS_SUPABASE.url, anonKey: DOMINIOS_URBANOS_SUPABASE.anonKey };
+---
+<BaseLayout
+  title="Domínios Urbanos"
+  description="Consulte e administre os domínios urbanos da campanha: tesouro, indicadores, construções, eventos e a história de cada cidade."
+>
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap"
+    />
+    <script is:inline define:vars={{ config }}>
+      window.SUPABASE_CONFIG = config;
+    </script>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </Fragment>
+
+  <main class="section-shell du-root" data-pagefind-ignore>
+    <Breadcrumb
+      items={[
+        { label: "Universo", href: "/universo/" },
+        { label: "Regiões e Localidades", href: "/universo/regioes-e-localidades/" },
+        { label: "Domínios Urbanos" },
+      ]}
+    />
+
+    <SectionIntro
+      eyebrow="Atlas Político"
+      title="Domínios"
+      emphasis="Urbanos"
+      description="Consulta pública dos domínios da campanha: quanto custa manter uma cidade, o que ela constrói, quem a pressiona e o que acontece a cada mês. A administração é restrita à conta autorizada e os dados são salvos no Supabase."
+      meta={["CIDADES · ECONOMIA · POLÍTICA", "CICLO MENSAL"]}
+    >
+      <div slot="art" class="intro-art-content">
+        <div class="book-emblem book-emblem--dominios">
+          <svg class="book-emblem__city" viewBox="0 0 112 148" aria-hidden="true">
+            <path d="M18 112h76" />
+            <path d="M24 112V74h12v38M24 74h3.5v-5h5v5H36" />
+            <path d="M76 112V74h12v38M76 74h3.5v-5h5v5H88" />
+            <path d="M36 112V58h40v54" />
+            <path d="M36 58h6.6v-7h6.8v7h6.8v-7h6.8v7H76" />
+            <path d="M50 112V92a6 6 0 0 1 12 0v20" />
+            <path d="M42 70v7M70 70v7" />
+            <path d="M56 51V30l12 5-12 5" />
+            <path d="M18 120h76" opacity=".5" />
+            <circle cx="56" cy="132" r="4.5" />
+            <path class="city-spark" d="M24 36v8M20 40h8M92 44v6M89 47h6M36 24v5M33.5 26.5h5" />
+          </svg>
+        </div>
+        <span>Tesouro · Obras · Consequências</span>
+      </div>
+    </SectionIntro>
+
+    <div class="du-shell">
+      <div class="bar du-bar">
+        <div class="bar-in">
+          <a class="du-bar-title" href="/regras-da-casa/dominios-urbanos/" title="Ler a regra da casa completa">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M16 1.5 30.5 16 16 30.5 1.5 16Z" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <path d="M10 13h12v10H10Z M10 9.5h3.2V13H10Z M14.4 9.5h3.2V13h-3.2Z M18.8 9.5H22V13h-3.2Z" fill="currentColor" />
+              <path d="M14.5 23v-4a1.5 1.5 0 0 1 3 0v4Z" fill="#120b14" />
+            </svg>
+            <span>Regras</span>
+          </a>
+          <nav id="nav" aria-label="Seções da cidade"></nav>
+        </div>
+      </div>
+      <div class="city-context" id="city-context" hidden></div>
+      <div class="dash" id="dash" hidden>
+        <div><span>Tesouro</span><b id="s-tes">—</b></div>
+        <div><span>Receita/mês</span><b id="s-dist">—</b></div>
+        <div><span>Variação do mês</span><b id="s-op">—</b></div>
+        <div><span>PA</span><b id="s-pa">—</b></div>
+        <div><span>Ciclo</span><b id="s-mes">—</b></div>
+      </div>
+
+      <div class="tools du-tools">
+        <button type="button" data-act="export">Exportar JSON</button>
+        <label class="btn">Importar JSON<input type="file" id="imp" accept=".json" hidden /></label>
+        <button type="button" data-act="reset" class="danger">Nova ficha</button>
+        <span id="saved">salvo</span>
+      </div>
+
+      <div id="city-manager" hidden></div>
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <noscript>
+    <p style="text-align:center;color:var(--muted);padding:40px 16px">
+      O Domínios Urbanos precisa de JavaScript para funcionar.
+    </p>
+  </noscript>
+
+  <script>
+    import "../../scripts/dominios-urbanos.js";
+  </script>
+</BaseLayout>
