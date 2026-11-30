@@ -377,3 +377,27 @@ html:has(.du-root){scroll-behavior:smooth;scroll-padding-top:190px}
   /* No celular a navegação do site já ocupa o topo: as barras do app rolam com a página. */
   .du-root .bar,.du-root .city-context,.du-root .dash{position:static}
 }
+
+/* Construções: quatro controles alinhados na mesma linha */
+.du-root #cons .construction-entry{
+ width:100%;margin-top:2px;display:grid;
+ grid-template-columns:minmax(170px,1fr) minmax(170px,1fr) max-content max-content;
+ gap:10px;align-items:end;
+}
+.du-root #cons .construction-entry>.f{min-width:0}
+.du-root #cons .construction-entry>.f select{height:39px}
+.du-root #cons .construction-entry>button{
+ min-height:39px;display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:9px 12px;white-space:nowrap;line-height:1.2;
+}
+.du-root #cons .project-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.du-root #cons .project-accel{border-top:1px solid var(--line,rgba(190,160,120,.25));margin-top:10px;padding-top:10px}
+.du-root #cons .project-card .ah{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.du-root #cons .project-card button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){
+ .du-root #cons .construction-entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .du-root #cons .construction-entry>button{width:100%;white-space:normal}
+}
+@media(max-width:420px){
+ .du-root #cons .construction-entry{grid-template-columns:1fr}
+}
