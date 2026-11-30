@@ -139,6 +139,7 @@ O orçamento e o imposto só mudam no passo 6. Durante o mês, só os aportes pe
 | Ações do catálogo (§8) | Cada ação pode ser usada **1 vez por trimestre** | Zera na revisão trimestral |
 | Melhorias passivas de indicador | **+1 por indicador por trimestre**, até o teto de **15** (Corrupção: até 5) | O excedente entra em fila para o trimestre seguinte (§3.4) |
 | Crises resolvidas e reformas | Sem limite de uso; podem passar do teto de 15 | Não entram no limite passivo (§3.4) |
+| Acelerar obra | 1 PA por aceleração; no máximo 1 vez por obra por mês | Exige trabalhadores temporários adicionais e pagamento extra; reduz 1 mês do prazo restante (§6.2) |
 
 ### 2.4. Ritmo esperado de crescimento
 
@@ -174,6 +175,7 @@ O preço de cada construção é fixo. O que cresce com a população é a arrec
 | Crescimento populacional anual | +1% (base) +1% (Prosp e Saúde ≥ 11) +1% (Conf ≥ 11) −2% por indicador crítico ±1% pelo imposto (§9) |
 | Modificador de intensidade de evento | 2 × bônus do nível de financiamento da área ligada ao evento (§13) |
 | Teste de Administração | 1d20 + atributo + proficiência pertinente + bônus do nível de financiamento da área + outros modificadores, contra uma CD (com ajuste por nível do grupo, §4.3) |
+| Custo para acelerar uma obra | 10% do custo original, arredondado para cima em múltiplos de 5 gp; exige trabalhadores adicionais equivalentes a 25% da equipe ideal (§6.2) |
 
 **Abreviações:** Estab (Estabilidade), Prosp (Prosperidade), Infra (Infraestrutura), Conf (Confiança Popular), Corr (Corrupção), Seg (Segurança), Saúde (Saúde Pública), PA (Pontos de Administração), pp (pontos percentuais).
 
@@ -373,6 +375,8 @@ A cidade começa com **3 PA por ciclo**. Secretaria especializada, Casa de conse
 
 Os PA são gastos ao iniciar a ação. Projetos em andamento não consomem PA nos meses seguintes. Ações podem exigir dinheiro adicional.
 
+Acelerar uma obra em andamento custa **1 PA por aceleração**, além do investimento adicional em gp e da mão de obra temporária exigida (§6.2).
+
 <h2 id="secao-5">5. Economia</h2>
 
 ### 5.1. Tesouro
@@ -522,7 +526,7 @@ O documento separa o dinheiro que **mantém a cidade funcionando** (operação) 
 
 Empréstimos recebidos e amortização do principal de dívidas não entram no cálculo (os juros já foram descontados na distribuição).
 
-**Investimento exige Tesouro.** Uma obra, reconstrução ou política só começa se o Tesouro cobrir o custo inicial (ou a primeira parcela, se for parcelada). Investir não causa déficit. Gastar além do Tesouro, sim: se o Tesouro ficar negativo, a cidade está **insolvente**. O governo escolhe o que sacrificar: serviços são suspensos, pagamentos a prestadores e funcionários atrasam, contratos são suspensos e obras param.
+**Investimento exige Tesouro.** Uma obra, reconstrução ou política só começa se o Tesouro cobrir o custo inicial (ou a primeira parcela, se for parcelada). O pagamento adicional para acelerar uma obra também é investimento. Investir não causa déficit. Gastar além do Tesouro, sim: se o Tesouro ficar negativo, a cidade está **insolvente**. O governo escolhe o que sacrificar: serviços são suspensos, pagamentos a prestadores e funcionários atrasam, contratos são suspensos e obras param.
 
 **Reserva mínima.** O superávit prolongado só rende Conf +1 (§3.4) se o Tesouro tiver pelo menos **40% de uma receita distribuível mensal**, o equivalente a 2 meses de Saldo livre de referência (por milheiro: 1.680 gp).
 
@@ -656,6 +660,27 @@ Uma obra nova só começa quando houver gente livre para atingir pelo menos a eq
 > **Aldeia de 0,5 milheiro** (mão de obra: 10). Um Mercado local pede equipe ideal de 4 e mínima de 1. A aldeia constrói em 2 meses com 4 trabalhadores, ou em 8 meses com 1.
 >
 > **Palácio** (equipe ideal de 40 por milheiro, o dobro da mão de obra de 20). Usando toda a mão de obra, leva 40 × (40 ÷ 20) = **80 meses**, em qualquer cidade. É um projeto de gerações.
+
+#### Gestão de obras em andamento
+
+As regras abaixo valem para construções, reconstruções e expansões. Cada projeto mantém seu custo original, prazo-base, prazo restante, progresso e equipe originalmente alocada. As ações de gestão não devolvem automaticamente valores já investidos.
+
+**Suspender obra.** O governo pode suspender uma obra em andamento sem custo adicional e sem gastar PA. A obra para imediatamente: não consome meses de prazo nem avança durante o período suspenso. O progresso já realizado e o tamanho da equipe originalmente alocada ficam registrados. Os trabalhadores são liberados e podem ser destinados a outros projetos. A suspensão não devolve pagamentos já feitos nem elimina o saldo de investimento já realizado.
+
+**Retomar obra.** Uma obra suspensa pode ser retomada sem novo pagamento e sem novo custo de PA. Para retomá-la, a cidade precisa ter trabalhadores livres em quantidade igual à equipe que estava registrada no momento da suspensão. Ao retomar, a obra continua do prazo restante e do progresso preservado; a equipe volta a ficar alocada e deixa de estar disponível para outros projetos.
+
+**Cancelar obra.** O governo pode cancelar uma obra ativa ou suspensa. O projeto é encerrado e removido da lista de obras; os trabalhadores que estavam alocados são liberados. Nenhum valor já pago é devolvido, inclusive parcelas, materiais adquiridos ou investimentos adicionais de aceleração. A obra cancelada não concede benefícios, cobertura ou melhorias de distrito, salvo se o Mestre determinar que uma etapa concluída tenha utilidade independente na ficção.
+
+**Acelerar obra.** Uma obra ativa pode ser acelerada para reduzir imediatamente **1 mês do prazo restante**. Cada projeto pode receber no máximo uma aceleração por mês e não pode ser acelerado quando restar apenas 1 mês ou menos. A aceleração custa **1 PA**, exige trabalhadores temporários adicionais equivalentes a **25% da equipe ideal** do projeto (arredondados para cima, mínimo 1) e um pagamento adicional igual a **10% do custo original da obra**, arredondado para cima em múltiplos de 5 gp. O pagamento sai do Tesouro e é registrado como investimento, não como gasto emergencial. Os trabalhadores extras são usados somente para a aceleração e não alteram a equipe permanente nem o cálculo do prazo dos meses seguintes.
+
+**Restrições.** A aceleração só pode ser realizada se houver PA, Tesouro e trabalhadores livres suficientes para atender ao reforço temporário. Ela não pode reduzir o prazo restante abaixo de 1 mês nem concluir uma obra instantaneamente. Obras suspensas não podem ser aceleradas; primeiro devem ser retomadas. Acelerar não substitui a equipe mínima exigida para manter uma obra ativa.
+
+| **Ação** | **Custo** | **Efeito** |
+|---|---|---|
+| Suspender | 0 PA; sem gp | Interrompe o avanço; preserva progresso e equipe registrada; libera trabalhadores. |
+| Retomar | 0 PA; sem novo pagamento | Reativa com o prazo e a equipe preservados; exige trabalhadores livres suficientes. |
+| Cancelar | 0 PA; sem reembolso | Encerra o projeto e libera trabalhadores; investimentos já feitos são perdidos. |
+| Acelerar | 1 PA + 10% do custo original + trabalhadores temporários | Reduz 1 mês do prazo restante; no máximo uma vez por obra por mês. |
 
 Referência para 10 milheiros:
 
@@ -829,6 +854,8 @@ Reconstruir um distrito é diferente de construir um edifício: trata-se de recu
 **Expansão urbana.** Cria um distrito novo ou amplia um existente. Custa **10.000 gp por 1.000 de capacidade nominal**, leva 9 meses e entrega o distrito (ou a parte nova) na condição Funcional. A expansão só aumenta a população se houver gente para ocupá-la (§9).
 
 **Equipes.** Reconstrução e expansão usam a capacidade do trecho como medida: a **equipe ideal é de 30 trabalhadores por milheiro de capacidade nominal** do trecho em obra e a **mínima é 25% disso (8 por milheiro)**. O prazo ajustado segue a fórmula do §6.2.
+
+As regras de suspensão, retomada, cancelamento e aceleração de §6.2 também se aplicam às etapas de reconstrução e expansão. Para a aceleração, os trabalhadores temporários correspondem a 25% da equipe ideal calculada para o trecho em obra.
 
 > **Exemplo.** Um distrito destruído com capacidade nominal de 5.000 custa 5 × 2.000 = 10.000 gp para chegar a Arruinado (2 meses, equipe ideal de 150). Até Funcional, custa 5 × (2.000 + 3.000 + 4.000) = 45.000 gp e leva 9 meses. Um distrito novo de 5.000 de capacidade custa 5 × 10.000 = 50.000 gp, leva 9 meses e tem equipe ideal de 150.
 
