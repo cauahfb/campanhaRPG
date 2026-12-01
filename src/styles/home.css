@@ -207,7 +207,7 @@
 }
 .newspaper__headline { grid-area: headline; }
 .newspaper__headline h2 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   color: var(--text);
   font-family: var(--font-display);
   font-size: clamp(40px, 5.6vw, 72px);
@@ -217,17 +217,16 @@
   text-wrap: balance;
 }
 .newspaper__deck {
-  max-width: 34ch;
-  margin: 0 0 26px;
+  margin: 0 0 10px;
   color: var(--gold);
   font-family: var(--font-display);
-  font-size: clamp(20px, 2vw, 25px);
+  font-size: 20px;
   font-style: italic;
-  line-height: 1.35;
+  letter-spacing: .005em;
+  line-height: 1.25;
 }
 .newspaper__text {
   grid-area: text;
-  max-width: 62ch;
 }
 .newspaper__text p {
   margin: 0 0 14px;

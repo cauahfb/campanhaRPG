@@ -15,15 +15,19 @@ export interface DestaqueCampanha {
 
 export const destaque: DestaqueCampanha | null = {
   periodico: "Destaque da Campanha",
-  edicao: "Nova crônica",
-  dataNoMundo: "1 de Flamerule de 1491",
-  manchete: "Kiei: A Moeda e os Dois Mortos de Neverwinter",
-  subtitulo: "A Moeda de Graz'zt, a morte de Taric WolfGuard e os segredos sob o Carne e Sangue",
+  edicao: "Acordo histórico",
+  dataNoMundo: "27 de Nightall de 1496",
+  manchete: "Assinatura do Grande Contrato de Luskan",
+  subtitulo: "Os Corvonescos e o Conclave Vampírico Belladonna dividem o poder, e o futuro de uma cidade em ruínas",
   paragrafos: [
-    "Em busca de Aiki, Kiei segue uma pista até um bordel de Neverwinter, onde encontra prisioneiros, uma moeda demoníaca e dois homens que não sairão vivos daquela noite.",
-    "Uma história de desaparecimento, libertação e consequências que agora passa a integrar os registros de Nemo Dattimare.",
+    "Em 27 de Nightall de 1496, os Corvonescos formalizam sua aliança com o Conclave Vampírico Belladonna. Ao assinar o Grande Contrato, aceitam governar Luskan ao lado do Conclave e dividir com seus representantes as decisões do Conselho.",
+    "Agora começa o verdadeiro desafio: reconstruir uma cidade marcada por ruínas, proteger quem ainda vive entre seus escombros e decidir que futuro ela merece. Mas fica a pergunta: os Corvonescos vão reconstruir Luskan, ou terminar de destruí-la?",
   ],
-  link: { label: "Ler a crônica", href: "/universo/cronicas-da-campanha/kiei-a-moeda-e-os-dois-mortos-de-neverwinter/" },
+  link: { label: "Ler Contrato", href: "/universo/documentos/o-contrato-do-grande-conselho-de-luskan/" },
+  imagem: {
+    src: "/images/cronicas/grande-contrato-luskan.webp",
+    alt: "Representantes dos Corvonescos e do Conclave Belladonna apertam as mãos diante do contrato de Luskan.",
+  },
 };
 
 
