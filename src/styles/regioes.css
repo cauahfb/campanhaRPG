@@ -62,6 +62,11 @@
   font-size: 14.5px;
   line-height: 1.7;
 }
+.toril-demographics__heading > .toril-demographics__date {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
 .toril-population-total {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
