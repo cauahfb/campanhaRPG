@@ -117,6 +117,8 @@ const faixas = personagem.status === "Ativo"
           <p>É curioso e mantém o hábito de registrar criaturas, lugares e pessoas encontradas em suas viagens. Enxerga esses registros como ferramentas para seu trabalho como mercenário e como uma forma de preservar as experiências que vive.</p>
           <p>Seus vínculos mais importantes são Clovis, o monge que o ensinou a controlar sua maldição, e Novrik, seu companheiro de aventuras, a quem insiste em chamar de <strong>Pitufo</strong>.</p>
         </article>
+      ) : personagem.slug === "dhalia" ? (
+        <article class="character-empty-field"><p>Isso ainda não foi descoberto.</p></article>
       ) : <article class="character-empty-field"><p>Este espaço está reservado para a personalidade de {personagem.nome}.</p></article>}
     </section>
 
@@ -198,6 +200,8 @@ const faixas = personagem.status === "Ativo"
           <h3>Os Corvonescos e Pitufo</h3>
           <p>Em 1491 DR, Melvis juntou-se aos Corvonescos ao lado de Novrik. Os dois se conheceram quando Novrik literalmente surgiu de uma fenda no chão e começou a fazer perguntas. Intrigado com o sujeito vindo de Ravnica, Melvis encontrou um novo companheiro de aventuras e passou a chamá-lo carinhosamente de <strong>Pitufo</strong>.</p>
         </article>
+      ) : personagem.slug === "dhalia" ? (
+        <article class="character-empty-field"><p>Isso ainda não foi descoberto.</p></article>
       ) : <article class="character-empty-field"><p>A história de {personagem.nome} será registrada aqui.</p></article>}
     </section>
 
@@ -421,6 +425,8 @@ const faixas = personagem.status === "Ativo"
             </div>
           </details>
         </div>
+      ) : personagem.slug === "dhalia" ? (
+        <article class="character-empty-field"><p>Isso ainda não foi descoberto.</p></article>
       ) : <article class="character-empty-field"><p>Este espaço será utilizado para apresentar as mecânicas e regras individuais de {personagem.nome}.</p></article>}
     </section>
 
@@ -442,7 +448,7 @@ const faixas = personagem.status === "Ativo"
       ) : (
         <article class="character-npc-placeholder">
           <div class="character-npc-image" aria-hidden="true"><span>?</span></div>
-          <div><span class="character-field-kicker">Não informado</span><h3>Nenhum NPC favorito definido</h3><a class="character-npc-all-link" href="/corvonescos/vinculos/">Ver todos os NPCs <span aria-hidden="true">→</span></a></div>
+          <div><span class="character-field-kicker">Não informado</span><h3>{personagem.slug === "dhalia" ? "Isso ainda não foi descoberto" : "Nenhum NPC favorito definido"}</h3><a class="character-npc-all-link" href="/corvonescos/vinculos/">Ver todos os NPCs <span aria-hidden="true">→</span></a></div>
         </article>
       )}
     </section>

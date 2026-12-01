@@ -31,6 +31,10 @@ import { cantigaDoHerdeiro } from "./musicas/cantiga-do-herdeiro";
 import { rezeParaMim } from "./musicas/reze-para-mim";
 import { oMimico } from "./musicas/o-mimico";
 import { aQuedaDosFalsosDeuses } from "./musicas/a-queda-dos-falsos-deuses";
+import { cancaoDosQueGuardamANoite } from "./musicas/cancao-dos-que-guardam-a-noite";
+import { corvonescos } from "./musicas/corvonescos";
+import { doisAmantes } from "./musicas/dois-amantes";
+import { contratoGrandeConselhoLuskan } from "./livros/contrato-grande-conselho-luskan";
 import { libertacaoDaRainhaDragao, ritualDosCincoSacramentos } from "./livros/rituais-tiamat";
 
 /** Cada tipo de documento é uma "estante" da biblioteca. */
@@ -159,6 +163,10 @@ export const documentos: Documento[] = [
   rezeParaMim,
   oMimico,
   aQuedaDosFalsosDeuses,
+  corvonescos,
+  cancaoDosQueGuardamANoite,
+  doisAmantes,
+  contratoGrandeConselhoLuskan,
   ritualDosCincoSacramentos,
   libertacaoDaRainhaDragao,
 ];
