@@ -11,6 +11,7 @@ interface Props {
   description?: string;
   image?: string;
   imageAlt?: string;
+  searchType?: string;
   noindex?: boolean;
   type?: "website" | "article";
 }
@@ -20,6 +21,7 @@ const {
   description = SITE.defaultDescription,
   image = SITE.ogImage,
   imageAlt = SITE.ogImageAlt,
+  searchType = "Página da wiki",
   noindex = false,
   type = "website",
 } = Astro.props;
@@ -38,7 +40,8 @@ const imageUrl = new URL(image, origin).href;
     <meta name="theme-color" content="#070509" />
 
     <title>{SITE.name}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description} data-pagefind-meta="description[content]" />
+    <meta data-pagefind-meta="tipo[content]" content={searchType} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 

@@ -6,7 +6,7 @@ export function getStaticPaths() {
 }
 const { veneno } = Astro.props;
 ---
-<RulesLayout title={`${veneno.name} | Tipos de Venenos`} description={`Informações sobre ${veneno.name}: aplicação, categoria, preço e descrição.`}>
+<RulesLayout title={`${veneno.name} | Tipos de Venenos`} description={`Informações sobre ${veneno.name}: aplicação, categoria, preço e descrição.`} searchType="Veneno">
   <main class="section-shell section-shell--detail venom-detail">
     <a class="back-link" href="/tipos-de-venenos/">← Voltar ao catálogo de venenos</a>
     <div class="rule-detail-hero venom-detail-hero">

@@ -79,9 +79,28 @@ const websiteSchema = {
   inLanguage: "pt-BR",
   description: SITE.defaultDescription,
 };
+
+const searchResultTemplate = `
+  <a
+    class="home-search__result"
+    id="{{ aria.result_id }}"
+    href="{{ meta.url | default(url) | safeUrl }}"
+    role="option"
+    aria-selected="false"
+    aria-labelledby="{{ aria.title_id }}"
+    aria-describedby="{{ aria.excerpt_id }}"
+  >
+    <span class="home-search__result-type">{{ meta.tipo | default("Página da wiki") }}</span>
+    <span class="home-search__result-title" id="{{ aria.title_id }}">{{ meta.title | default("Página sem título") }}</span>
+    <span class="home-search__result-description" id="{{ aria.excerpt_id }}">{{ meta.description | default("Acesse esta página para saber mais.") }}</span>
+    <span class="home-search__result-cta">Clique para saber mais <span aria-hidden="true">→</span></span>
+  </a>
+`;
 ---
 <BaseLayout>
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(websiteSchema)} />
+  <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" slot="head" />
+  <script is:inline type="module" src="/pagefind/pagefind-component-ui.js" slot="head"></script>
   <main class="section-shell home">
     <SectionIntro
       variant="home"
@@ -98,6 +117,19 @@ const websiteSchema = {
         <img src="/images/logo/emblema-campanha-rpg.svg" alt="" width="300" height="300" decoding="async" />
       </div>
     </SectionIntro>
+
+    <section class="home-search" aria-labelledby="home-search-title" data-pagefind-ignore data-pf-theme="dark">
+      <div class="home-search__intro">
+        <h2 id="home-search-title">O que você procura?</h2>
+        <p>Encontre personagens, lugares, criaturas e histórias da campanha.</p>
+      </div>
+      <pagefind-searchbox
+        placeholder="Buscar na wiki..."
+        max-results="6"
+      >
+        <script is:inline type="text/pagefind-template" set:html={searchResultTemplate}></script>
+      </pagefind-searchbox>
+    </section>
 
     {destaque && <FeaturedStory story={destaque} />}
 

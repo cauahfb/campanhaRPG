@@ -45,7 +45,7 @@ const ficha = [
 const secoes = documento.secoes ?? [];
 const temSumario = secoes.filter((secao) => secao.nivel).length >= 3;
 ---
-<BaseLayout title={`${documento.titulo} | Documentos`} description={documento.resumo} type="article">
+<BaseLayout title={`${documento.titulo} | Documentos`} description={documento.resumo} searchType={tipo.singular} type="article">
   <main class="section-shell section-shell--detail">
     <Breadcrumb items={[{ label: "Universo", href: "/universo/" }, { label: "Documentos", href: base }, { label: documento.titulo }]} />
     <a class="back-link doc-back" href={base}>← Voltar à Biblioteca</a>

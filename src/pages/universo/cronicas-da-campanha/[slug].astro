@@ -33,7 +33,7 @@ const blocosCronica = inicioTomo >= 0
   ? textoManuscrito.slice(inicioTomo).split(/\n\s*\n/).map((bloco) => bloco.trim()).filter(Boolean)
   : [];
 ---
-<BaseLayout title={`${cronica.titulo} | Crônicas da Campanha`} description={cronica.resumo} type="article">
+<BaseLayout title={`${cronica.titulo} | Crônicas da Campanha`} description={cronica.resumo} searchType="Crônica" type="article">
   <main class="section-shell section-shell--detail">
     <Breadcrumb items={[{ label: "Universo", href: "/universo/" }, { label: "Crônicas da Campanha", href: base }, { label: cronica.titulo }]} />
     <a class="back-link" href={base}>← Voltar às Crônicas</a>

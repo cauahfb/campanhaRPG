@@ -27,7 +27,11 @@ const faixas = personagem.status === "Ativo"
     ]
   : [];
 ---
-<BaseLayout title={`${personagem.nome} | Os Corvonescos`} description={`${personagem.nome} — dossiê de personagem dos Corvonescos, o grupo de aventureiros da Campanha RPG.`}>
+<BaseLayout
+  title={`${personagem.nome} | Os Corvonescos`}
+  description={`${personagem.nome} faz parte da mesa dos Corvonescos. Consulte seu dossiê, sua história e seus vínculos.`}
+  searchType="Personagem"
+>
   <main class="section-shell section-shell--detail">
     <Breadcrumb items={[{ label: "Os Corvonescos", href: "/corvonescos/" }, { label: "Personagens", href: "/corvonescos/personagens/" }, { label: personagem.nome }]} />
     <a class="back-link" href="/corvonescos/personagens/">← Voltar para Todos os Personagens</a>

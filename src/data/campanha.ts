@@ -30,6 +30,6 @@ export const destaque: DestaqueCampanha | null = {
 
 
 export const estatisticas: { sessoesJogadas?: number; horasJogadas?: number } = {
-  sessoesJogadas: 64,
-  horasJogadas: 336,
+  sessoesJogadas: 67,
+  horasJogadas: 352,
 };
