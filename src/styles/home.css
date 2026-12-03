@@ -548,6 +548,73 @@
   color: var(--gold-bright);
 }
 
+/* Última crônica publicada ------------------------------------------------ */
+.home-latest-cronica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 40px;
+  padding: 22px clamp(20px, 4vw, 36px);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--rose);
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse 28rem 12rem at 100% 0%, rgba(110, 35, 57, .2), transparent 75%),
+    rgba(34, 20, 31, .62);
+}
+.home-latest-cronica__copy { min-width: 0; }
+.home-latest-cronica__eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.home-latest-cronica h2 {
+  margin: 6px 0 4px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.home-latest-cronica__sub {
+  margin: 0 0 8px;
+  color: var(--gold-dim);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+}
+.home-latest-cronica__summary {
+  max-width: 760px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.home-latest-cronica__link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.home-latest-cronica__link:hover,
+.home-latest-cronica__link:focus-visible {
+  border-color: var(--gold);
+  color: var(--text);
+  background: rgba(201, 167, 124, .08);
+}
+
 /* Aviso de publicação semanal das crônicas ------------------------------- */
 .home-cronica-alert {
   display: flex;
@@ -589,6 +656,8 @@
 }
 .home-cronica-alert p span { color: var(--text-soft); font-size: 12px; line-height: 1.55; }
 @media (max-width: 560px) {
+  .home-latest-cronica { align-items: stretch; flex-direction: column; gap: 16px; margin-top: 30px; padding: 18px 16px; }
+  .home-latest-cronica__link { justify-content: center; }
   .home-cronica-alert { align-items: flex-start; gap: 12px; padding: 15px 14px; }
   .home-cronica-alert__icon { flex-basis: 34px; width: 34px; height: 34px; }
   .home-cronica-alert strong { font-size: 14px; }

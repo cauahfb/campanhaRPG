@@ -7,12 +7,14 @@ import StatsStrip from "../components/StatsStrip.astro";
 import { personagens } from "../data/personagens";
 import { sessoes } from "../data/sessoes";
 import { destaque, estatisticas } from "../data/campanha";
+import { cronicas } from "../data/cronicas";
 import { SITE } from "../data/site";
 import type { HubItem } from "../data/hub";
 import "../styles/home.css";
 
 
 const sessoesJogadas = estatisticas.sessoesJogadas ?? (sessoes.length > 0 ? sessoes.length : undefined);
+const ultimaCronica = cronicas[0];
 const stats = [
   sessoesJogadas !== undefined && { value: sessoesJogadas, label: sessoesJogadas === 1 ? "sessão jogada" : "sessões jogadas" },
   estatisticas.horasJogadas !== undefined && { value: estatisticas.horasJogadas, label: "horas de mesa" },
@@ -132,6 +134,20 @@ const searchResultTemplate = `
     </section>
 
     {destaque && <FeaturedStory story={destaque} />}
+
+    {ultimaCronica && (
+      <section class="home-latest-cronica" aria-labelledby="home-latest-cronica-title">
+        <div class="home-latest-cronica__copy">
+          <span class="home-latest-cronica__eyebrow">Última crônica publicada · {ultimaCronica.dataNoMundo}</span>
+          <h2 id="home-latest-cronica-title">{ultimaCronica.titulo}</h2>
+          {ultimaCronica.subtitulo && <p class="home-latest-cronica__sub">{ultimaCronica.subtitulo}</p>}
+          <p class="home-latest-cronica__summary">{ultimaCronica.resumo}</p>
+        </div>
+        <a class="home-latest-cronica__link" href={`/universo/cronicas-da-campanha/${ultimaCronica.slug}/`}>
+          Ler a crônica <span aria-hidden="true">→</span>
+        </a>
+      </section>
+    )}
 
     <aside class="home-cronica-alert" aria-label="Aviso de publicação das crônicas">
       <span class="home-cronica-alert__icon" aria-hidden="true">

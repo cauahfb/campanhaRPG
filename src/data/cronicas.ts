@@ -66,7 +66,10 @@ export const mesesCalendario = [
 
 export function dataCalendarioParaOrdem(data: string): number {
   const match = data.match(/(\d{1,2})\s+de\s+([A-Za-zÀ-ÿ]+)(?:,?\s+de)?\s+(\d{1,4})/i);
-  if (!match) return Number.NEGATIVE_INFINITY;
+  if (!match) {
+    const periodoMatch = data.match(/^(\d{4})(?:\s*[–-]\s*\d{4})?\s*DR$/i);
+    return periodoMatch ? Number(periodoMatch[1]) * 10000 : Number.NEGATIVE_INFINITY;
+  }
 
   const dia = Number(match[1]);
   const mes = mesesCalendario.findIndex((item) => item.toLocaleLowerCase("pt-BR") === match[2].toLocaleLowerCase("pt-BR"));
@@ -76,6 +79,18 @@ export function dataCalendarioParaOrdem(data: string): number {
 }
 
 export const cronicas: Cronica[] = [
+  {
+    slug: "a-guerra-sagrada-de-elturel",
+    titulo: "A Guerra Sagrada de Elturel",
+    subtitulo: "Tomo I: A Guerra que Veio de Baator",
+    categoria: "intrigas",
+    dataNoMundo: "1458–1477 DR",
+    ordem: 1458,
+    resumo:
+      "Relatos de uma guerra planar travada em Elturel, onde diabos e demônios disputaram a cidade, o Companheiro ocultou um pacto infernal e uma figura misteriosa encerrou o conflito.",
+    paragrafos: [],
+    locais: ["Elturel"],
+  },
   {
     slug: "kiei-a-moeda-e-os-dois-mortos-de-neverwinter",
     titulo: "Kiei: A Moeda e os Dois Mortos de Neverwinter",

@@ -10,6 +10,7 @@ import "../../../styles/cronicas.css";
 import textoAsura from "../../../content/cronicas/asura-o-reino-que-apodreceu-por-dentro.md?raw";
 import textoOakhuster from "../../../content/cronicas/oakhuster-a-arvore-que-dava-frutos-a-morte.md?raw";
 import textoKiei from "../../../content/cronicas/kiei-a-moeda-e-os-dois-mortos-de-neverwinter.md?raw";
+import textoElturel from "../../../content/cronicas/a-guerra-sagrada-de-elturel.md?raw";
 
 interface Props { cronica: Cronica }
 
@@ -27,7 +28,9 @@ const textoManuscrito = cronica.slug === "kiei-a-moeda-e-os-dois-mortos-de-never
   ? textoKiei
   : cronica.slug === "oakhuster-a-arvore-que-dava-frutos-a-morte"
     ? textoOakhuster
-    : textoAsura;
+    : cronica.slug === "a-guerra-sagrada-de-elturel"
+      ? textoElturel
+      : textoAsura;
 const inicioTomo = textoManuscrito.indexOf("## Tomo");
 const blocosCronica = inicioTomo >= 0
   ? textoManuscrito.slice(inicioTomo).split(/\n\s*\n/).map((bloco) => bloco.trim()).filter(Boolean)
