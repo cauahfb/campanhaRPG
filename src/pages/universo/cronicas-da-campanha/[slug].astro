@@ -4,6 +4,7 @@ import Breadcrumb from "../../../components/Breadcrumb.astro";
 import { cronicas, cronicasOrdenadas, nemo } from "../../../data/cronicas";
 import type { Cronica } from "../../../data/cronicas";
 import { personagens } from "../../../data/personagens";
+import { formatarInline } from "../../../scripts/doc-texto";
 import "../../../styles/regras.css";
 import "../../../styles/corvonescos.css";
 import "../../../styles/cronicas.css";
@@ -11,6 +12,7 @@ import textoAsura from "../../../content/cronicas/asura-o-reino-que-apodreceu-po
 import textoOakhuster from "../../../content/cronicas/oakhuster-a-arvore-que-dava-frutos-a-morte.md?raw";
 import textoKiei from "../../../content/cronicas/kiei-a-moeda-e-os-dois-mortos-de-neverwinter.md?raw";
 import textoElturel from "../../../content/cronicas/a-guerra-sagrada-de-elturel.md?raw";
+import textoElturelTomoII from "../../../content/cronicas/a-guerra-sagrada-de-elturel-tomo-ii.md?raw";
 
 interface Props { cronica: Cronica }
 
@@ -26,12 +28,14 @@ const maisAntiga = indice < cronicasOrdenadas.length - 1 ? cronicasOrdenadas[ind
 const nomePersonagem = (slug: string) => personagens.find((p) => p.slug === slug)?.nome ?? slug;
 const textoManuscrito = cronica.slug === "kiei-a-moeda-e-os-dois-mortos-de-neverwinter"
   ? textoKiei
+  : cronica.slug === "a-guerra-sagrada-de-elturel-tomo-ii"
+    ? textoElturelTomoII
   : cronica.slug === "oakhuster-a-arvore-que-dava-frutos-a-morte"
     ? textoOakhuster
     : cronica.slug === "a-guerra-sagrada-de-elturel"
       ? textoElturel
       : textoAsura;
-const inicioTomo = textoManuscrito.indexOf("## Tomo");
+const inicioTomo = textoManuscrito.search(/^#{2,3}\s+Tomo\b/m);
 const blocosCronica = inicioTomo >= 0
   ? textoManuscrito.slice(inicioTomo).split(/\n\s*\n/).map((bloco) => bloco.trim()).filter(Boolean)
   : [];
@@ -54,8 +58,11 @@ const blocosCronica = inicioTomo >= 0
 
       <div class="cronica-corpo">
         {blocosCronica.length > 0 ? blocosCronica.map((bloco) => {
-          if (bloco.startsWith("## ")) return <h2>{bloco.replace(/^##\s*/, "").replace(/\n/g, " ")}</h2>;
-          if (bloco.startsWith("# ")) return <h2>{bloco.replace(/^#\s*/, "").replace(/\n/g, " ")}</h2>;
+          const tituloMarkdown = bloco.match(/^(#{1,6})\s+([\s\S]*)$/);
+          if (tituloMarkdown) {
+            const titulo = formatarInline(tituloMarkdown[2].replace(/\n/g, " "));
+            return tituloMarkdown[1].length >= 3 ? <h3 set:html={titulo} /> : <h2 set:html={titulo} />;
+          }
           if (bloco.startsWith("*Por ")) return <p class="cronica-corpo__credit"><em>{bloco.replace(/^\*|\*$/g, "")}</em></p>;
           const linhas = bloco.split("\n");
           if (linhas.some((linha) => linha.trim().startsWith("•"))) {
@@ -66,13 +73,13 @@ const blocosCronica = inicioTomo >= 0
             const posLista = linhas.slice(fimLista + 1).join(" ").trim();
             return (
               <>
-                {preambulo && <p>{preambulo}</p>}
-                <ul>{linhas.slice(inicioLista, fimLista + 1).map((linha) => <li>{linha.replace(/^•\s*/, "").replace(/\n/g, " ").trim()}</li>)}</ul>
-                {posLista && <p>{posLista}</p>}
+                {preambulo && <p set:html={formatarInline(preambulo)} />}
+                <ul>{linhas.slice(inicioLista, fimLista + 1).map((linha) => <li set:html={formatarInline(linha.replace(/^•\s*/, "").replace(/\n/g, " ").trim())} />)}</ul>
+                {posLista && <p set:html={formatarInline(posLista)} />}
               </>
             );
           }
-          return <p>{bloco.replace(/\n/g, " ").trim()}</p>;
+          return <p set:html={formatarInline(bloco.replace(/\n/g, " ").trim())} />;
         }) : cronica.paragrafos.map((texto) => <p>{texto}</p>)}
       </div>
 

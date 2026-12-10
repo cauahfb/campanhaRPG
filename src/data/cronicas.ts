@@ -92,6 +92,21 @@ export const cronicas: Cronica[] = [
     locais: ["Elturel"],
   },
   {
+    slug: "a-guerra-sagrada-de-elturel-tomo-ii",
+    titulo: "A Guerra Sagrada de Elturel",
+    subtitulo: "Tomo II: Os Filhos de uma Guerra que Não Era Deles",
+    categoria: "tragedias",
+    dataNoMundo: "1477–1496 DR",
+    ordem: 1477,
+    resumo:
+      "Após a guerra planar, a Inquisição de Elturel persegue crianças ligadas aos planos inferiores. Othis escapa, mas Yolla é levada e vendida à Casa Valencrest.",
+    paragrafos: [],
+    personagens: ["othis"],
+    marcacoes: ["Yolla"],
+    locais: ["Elturel"],
+    presencaCorvonescos: true,
+  },
+  {
     slug: "kiei-a-moeda-e-os-dois-mortos-de-neverwinter",
     titulo: "Kiei: A Moeda e os Dois Mortos de Neverwinter",
     subtitulo: "A Moeda de Graz'zt, a morte de Taric WolfGuard e os segredos sob o Carne e Sangue",

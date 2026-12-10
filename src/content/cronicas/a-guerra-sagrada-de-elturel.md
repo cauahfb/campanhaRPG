@@ -1,10 +1,8 @@
 # A Guerra Sagrada de Elturel
 
-*As Crônicas de Nemo Dattimare, o Escriba das Profundezas*
-
 ### Tomo I: A Guerra que Veio de Baator
 
-1458–1477 DR
+*Por Nemo Dattimare, o Escriba das Profundezas*
 
 Vou contar a história de uma guerra que não era dos mortais, mas que foi travada no quintal deles.
 

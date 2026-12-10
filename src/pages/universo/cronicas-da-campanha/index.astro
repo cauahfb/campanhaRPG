@@ -98,7 +98,7 @@ const cronicasMaisAntigasPrimeiro = [...cronicasOrdenadas].reverse();
             return (
               <li class="cronica-item" data-categoria={cronica.categoria} data-ordem={dataCalendarioParaOrdem(cronica.dataNoMundo)}
                   data-local={(cronica.locais ?? []).join("|")}
-                  data-search={[cronica.titulo, cronica.subtitulo, cronica.resumo, cronica.dataNoMundo, cat?.nome, ...locais, ...nomesPersonagens, ...(cronica.personagens ?? [])].join(" ")}>
+                  data-search={[cronica.titulo, cronica.subtitulo, cronica.resumo, cronica.dataNoMundo, cat?.nome, ...locais, ...nomesPersonagens, ...(cronica.personagens ?? []), ...(cronica.marcacoes ?? [])].join(" ")}>
                 <time class="cronica-timeline__date" datetime={cronica.dataNoMundo}>{cronica.dataNoMundo}</time>
                 <span class="cronica-timeline__marker" aria-hidden="true"></span>
                 <article class="section-card card-lift cronica-card cronica-timeline__card">
