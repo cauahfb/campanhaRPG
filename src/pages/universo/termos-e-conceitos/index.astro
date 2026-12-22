@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import SectionIntro from "../../../components/SectionIntro.astro";
+import { termosOrdenados } from "../../../data/termos";
+import type { Termo } from "../../../data/termos";
+import { formatarInline, semMarcacao } from "../../../scripts/doc-texto";
+import "../../../styles/regras.css";
+import "../../../styles/corvonescos.css";
+import "../../../styles/termos.css";
+
+const inicial = (nome: string) => nome.normalize("NFD").charAt(0).toUpperCase();
+const letras = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((letra) => ({
+  letra,
+  termos: termosOrdenados.filter((termo) => inicial(termo.nome) === letra),
+}));
+const textoDeBusca = (termo: Termo) => [
+  termo.nome,
+  ...(termo.variantes ?? []),
+  termo.tipo,
+  termo.resumo,
+  ...(termo.poema?.versos ?? []),
+  ...termo.secoes.flatMap((secao) => [
+    secao.titulo,
+    ...(secao.paragrafos ?? []).map(semMarcacao),
+    ...(secao.itens ?? []).flatMap((item) => [item.nome, item.texto]),
+  ]),
+].join(" ");
+---
+<BaseLayout
+  title="Termos e Conceitos do Mundo"
+  description="Relembre nomes, expressões, povos, costumes e conceitos do mundo da Campanha RPG."
+>
+  <main class="section-shell">
+    <Breadcrumb items={[{ label: "Universo", href: "/universo/" }, { label: "Termos e Conceitos do Mundo" }]} />
+    <a class="back-link" href="/universo/">← Voltar ao Universo</a>
+    <SectionIntro
+      eyebrow="Universo"
+      title="Termos e Conceitos"
+      emphasis="do Mundo"
+      description="Relembre nomes, expressões, povos, costumes e conceitos que você ouviu pelo mundo, mas pode não lembrar com precisão."
+    >
+      <div slot="art" class="intro-art-content">
+        <div class="book-emblem book-emblem--termos">
+          <svg class="book-emblem__lexicon" viewBox="0 0 112 148" aria-hidden="true">
+            <path d="M56 58C47 51 33 49 18 52v50c15-3 29-1 38 6 9-7 23-9 38-6V52c-15-3-29-1-38 6Z" />
+            <path d="M56 58v50" />
+            <path d="M18 107c15-3 29-1 38 6 9-7 23-9 38-6" opacity=".55" />
+            <path class="lexicon-letter" d="M28 87l8-24 8 24M31 79h10" />
+            <path d="M65 66c6-3 12-4 18-4M65 75c6-3 12-4 18-4M65 84c6-3 12-4 18-4M65 93c4-2 8-3 12-3" opacity=".75" />
+            <path class="lexicon-tab" d="M94 57h6v9h-6M94 70h6v9h-6M94 83h6v9h-6" />
+            <path class="lexicon-eye" d="M36 34c10-13 30-13 40 0-10 13-30 13-40 0Z" />
+            <circle cx="56" cy="34" r="6.5" />
+            <circle class="lexicon-pupil" cx="56" cy="34" r="2.2" />
+            <path class="lexicon-spark" d="M22 20v8M18 24h8M90 18v8M86 22h8M56 124v8M52 128h8" />
+          </svg>
+        </div>
+        <span>Nomes · Crenças · Presságios</span>
+      </div>
+    </SectionIntro>
+
+    <section class="catalog-controls" aria-label="Busca de termos">
+      <label class="search-field">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="termo-search" type="search" placeholder="Buscar por nome ou significado..." autocomplete="off" />
+      </label>
+      <p class="result-count" aria-live="polite"><span id="termo-count">{termosOrdenados.length}</span> <span id="termo-count-label">{termosOrdenados.length === 1 ? "termo" : "termos"}</span></p>
+    </section>
+
+    <nav class="dicionario-letras" aria-label="Ir para a letra">
+      {letras.map(({ letra, termos }) => termos.length > 0
+        ? <a href={`#letra-${letra}`} data-letra={letra}>{letra}</a>
+        : <span aria-hidden="true">{letra}</span>)}
+    </nav>
+
+    <div class="dicionario">
+      {letras.filter(({ termos }) => termos.length > 0).map(({ letra, termos }) => (
+        <section id={`letra-${letra}`} class="dicionario-grupo" data-termo-grupo={letra} aria-label={`Letra ${letra}`}>
+          <h2 aria-hidden="true">{letra}</h2>
+          <ul>
+            {termos.map((termo) => (
+              <li data-termo data-search={textoDeBusca(termo)}>
+                <a href={`#${termo.slug}`} aria-haspopup="dialog">{termo.nome}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="empty-state" id="termo-empty" hidden>Nenhum termo encontrado.</p>
+    </div>
+
+    {termosOrdenados.map((termo) => (
+      <dialog id={termo.slug} class="vinculo-dialog termo-dialog" data-termo-dialog aria-labelledby={`${termo.slug}-nome`}>
+        <button class="vinculo-dialog-close" type="button" aria-label="Fechar significado">×</button>
+        <article class="termo">
+          <header>
+            <span class="vinculo-dialog-kicker">{termo.tipo}</span>
+            <h2 id={`${termo.slug}-nome`}>{termo.nome}</h2>
+            {termo.variantes && <p class="termo-variantes">Também grafado: {termo.variantes.join(", ")}</p>}
+            <p class="termo-resumo">{termo.resumo}</p>
+          </header>
+          {termo.poema && (
+            <figure class="termo-poema">
+              <h3>{termo.poema.titulo}</h3>
+              <blockquote>{termo.poema.versos.map((verso) => <p>{verso}</p>)}</blockquote>
+              {termo.poema.origem && <figcaption>{termo.poema.origem}</figcaption>}
+            </figure>
+          )}
+          {termo.secoes.map((secao) => (
+            <section>
+              <h3>{secao.titulo}</h3>
+              {secao.paragrafos?.map((texto) => <p set:html={formatarInline(texto)} />)}
+              {secao.itens && <ul>{secao.itens.map((item) => <li><strong>{item.nome}:</strong> {item.texto}</li>)}</ul>}
+            </section>
+          ))}
+          {termo.relacionados && (
+            <footer class="session-chips">{termo.relacionados.map((item) => <a href={item.href}>{item.nome}</a>)}</footer>
+          )}
+        </article>
+      </dialog>
+    ))}
+  </main>
+  <script>
+    const normalizar = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const search = document.querySelector<HTMLInputElement>("#termo-search");
+    const count = document.querySelector<HTMLElement>("#termo-count");
+    const countLabel = document.querySelector<HTMLElement>("#termo-count-label");
+    const empty = document.querySelector<HTMLElement>("#termo-empty");
+    const grupos = Array.from(document.querySelectorAll<HTMLElement>("[data-termo-grupo]"));
+
+    search?.addEventListener("input", () => {
+      const busca = normalizar(search.value.trim());
+      let total = 0;
+      grupos.forEach((grupo) => {
+        let visiveis = 0;
+        grupo.querySelectorAll<HTMLElement>("[data-termo]").forEach((item) => {
+          item.hidden = !normalizar(item.dataset.search ?? "").includes(busca);
+          if (!item.hidden) visiveis += 1;
+        });
+        grupo.hidden = visiveis === 0;
+        document.querySelector(`[data-letra="${grupo.dataset.termoGrupo}"]`)?.classList.toggle("is-empty", grupo.hidden);
+        total += visiveis;
+      });
+      if (count) count.textContent = String(total);
+      if (countLabel) countLabel.textContent = total === 1 ? "termo" : "termos";
+      if (empty) empty.hidden = total > 0;
+    });
+
+    // O endereço (#termo) decide qual popup está aberto: links diretos, termos
+    // relacionados e o botão Voltar do navegador funcionam da mesma forma.
+    const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>("[data-termo-dialog]"));
+    const syncDialog = () => {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      dialogs.forEach((dialog) => { if (dialog.open && dialog.id !== slug) dialog.close(); });
+      const alvo = dialogs.find((dialog) => dialog.id === slug);
+      if (alvo && !alvo.open) {
+        alvo.showModal();
+        alvo.scrollTop = 0;
+      }
+    };
+    dialogs.forEach((dialog) => {
+      dialog.querySelector(".vinculo-dialog-close")?.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener("close", () => {
+        if (decodeURIComponent(location.hash.slice(1)) === dialog.id) history.replaceState(null, "", location.pathname + location.search);
+      });
+    });
+    window.addEventListener("hashchange", syncDialog);
+    syncDialog();
+  </script>
+</BaseLayout>

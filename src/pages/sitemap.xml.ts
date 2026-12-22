@@ -24,6 +24,7 @@ const staticRoutes = pageFiles
 
 const dynamicRoutes = [
   ...personagens.map((item) => `/corvonescos/personagens/${item.slug}/`),
+  ...sessoes.flatMap((item) => (item.relato ? [`/corvonescos/diario-de-bordo/${item.relato.slug}/`] : [])),
   ...cronicas.map((item) => `/universo/cronicas-da-campanha/${item.slug}/`),
   ...documentos.map((item) => `/universo/documentos/${item.slug}/`),
   ...venenos.map((item) => `/tipos-de-venenos/${item.slug}/`),

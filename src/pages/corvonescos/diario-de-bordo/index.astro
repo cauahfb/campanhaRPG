@@ -2,15 +2,22 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SectionIntro from "../../../components/SectionIntro.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
-import { sessoes } from "../../../data/sessoes";
-import { misterios } from "../../../data/misterios";
+import { rotuloSessao, sessoes } from "../../../data/sessoes";
+import { misterios, statusMisterio } from "../../../data/misterios";
 import { personagens } from "../../../data/personagens";
 import { vinculos } from "../../../data/vinculos";
 import "../../../styles/regras.css";
 import "../../../styles/corvonescos.css";
+import "../../../styles/quadro-investigativo.css";
 const nomePersonagem = (slug: string) => personagens.find((item) => item.slug === slug)?.nome ?? slug;
 const nomeVinculo = (slug: string) => vinculos.find((item) => item.slug === slug)?.nome ?? slug;
 const misterioSessao = (id: string) => misterios.find((item) => item.id === id);
+const rotuloPorNumero = (numero: number) => {
+  const sessao = sessoes.find((item) => item.numero === numero);
+  return sessao ? rotuloSessao(sessao) : `Sessão ${numero}`;
+};
+const meioDoQuadro = Math.floor(misterios.length / 2);
+const quadro = [...misterios.slice(0, meioDoQuadro), null, ...misterios.slice(meioDoQuadro)];
 const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
 ---
 <BaseLayout
@@ -21,7 +28,26 @@ const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
   <main class="section-shell">
     <Breadcrumb items={[{ label: "Os Corvonescos", href: "/corvonescos/" }, { label: "Diário de Bordo" }]} />
     <a class="back-link" href="/corvonescos/">← Voltar aos Corvonescos</a>
-    <SectionIntro eyebrow="O Grupo" title="Diário de" emphasis="Bordo" description="Um registro das sessões vividas e das perguntas que surgiram ao longo da campanha." />
+    <SectionIntro eyebrow="O Grupo" title="Diário de" emphasis="Bordo" description="Um registro das sessões vividas e das perguntas que surgiram ao longo da campanha.">
+      <div slot="art" class="intro-art-content">
+        <div class="book-emblem book-emblem--diario">
+          <svg class="book-emblem__logbook" viewBox="0 0 112 148" aria-hidden="true">
+            <path class="logbook-cover" d="M30 34h50a5 5 0 0 1 5 5v72a5 5 0 0 1-5 5H30a7 7 0 0 1-7-7V41a7 7 0 0 1 7-7Z" />
+            <path d="M33 34v82" />
+            <path d="M23 109a7 7 0 0 1 7-7h55" opacity=".55" />
+            <path d="M26 46h4M26 58h4M26 70h4M26 82h4M26 94h4" opacity=".75" />
+            <circle cx="59" cy="69" r="17" />
+            <circle cx="59" cy="69" r="13" opacity=".5" />
+            <path class="logbook-rose" d="M59 48l4 17 17 4-17 4-4 17-4-17-17-4 17-4Z" />
+            <path class="logbook-ribbon" d="M68 116v17l4-4 4 4v-17" />
+            <path class="logbook-quill" d="M50 112C62 92 76 66 98 26c4 20-3 44-22 64-7 8-14 13-22 16" />
+            <path d="M46 119c8-15 24-46 45-78M74 72l10-2M67 84l11-3M81 59l12-3" />
+            <path class="logbook-spark" d="M24 18v10M19 23h10M60 16v7M56.5 19.5h7" />
+          </svg>
+        </div>
+        <span>Sessões · Relatos · Mistérios</span>
+      </div>
+    </SectionIntro>
     <p class="diary-note">Este é o registro interno do grupo e não substitui a futura Crônica da Campanha, dedicada aos grandes marcos do mundo.</p>
     <div class="diary-tabs" role="tablist" aria-label="Seções do Diário de Bordo">
       <button id="tab-sessoes" class="diary-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-sessoes" tabindex="0">Sessões</button>
@@ -29,7 +55,7 @@ const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
     </div>
     <section id="panel-sessoes" class="diary-panel" role="tabpanel" aria-labelledby="tab-sessoes" tabindex="0">
       <div class="diary-toolbar">
-        <p class="result-count"><span id="session-count">{sessoes.length}</span> sessões registradas</p>
+        <p class="result-count"><span id="session-count">{sessoes.length}</span> {sessoes.length === 1 ? "sessão registrada" : "sessões registradas"}</p>
         <button type="button" class="filter-button" id="session-order" aria-pressed="false">Mais antigas primeiro</button>
       </div>
       {sessoes.length > 12 && (
@@ -46,12 +72,15 @@ const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
           {sessoesOrdenadas.map((sessao) => (
             <li id={`sessao-${sessao.numero}`} class="session-entry" data-session-number={sessao.numero} data-personagens={sessao.personagens?.join(" ") ?? ""}>
               <article class="section-card session-card">
-                <span class="session-number">Sessão {String(sessao.numero).padStart(2, "0")}</span>
+                <span class="session-number">{rotuloSessao(sessao)}</span>
                 {sessao.marco && <span class="session-milestone">Marco registrado</span>}
                 <h2>{sessao.titulo}</h2>
-                <p class="session-date">{sessao.dataSessao}{sessao.dataNoMundo ? ` · ${sessao.dataNoMundo}` : ""}</p>
+                {(sessao.autor || sessao.dataSessao || (sessao.dataNoMundo && sessao.dataNoMundo !== sessao.rotulo)) && (
+                  <p class="session-date">{[sessao.autor && `Escrito por ${sessao.autor}`, sessao.dataSessao, sessao.dataNoMundo !== sessao.rotulo && sessao.dataNoMundo].filter(Boolean).join(" · ")}</p>
+                )}
                 <p>{sessao.resumo}</p>
                 {sessao.destaques && sessao.destaques.length > 0 && <ul class="session-highlights">{sessao.destaques.map((destaque) => <li>{destaque}</li>)}</ul>}
+                {sessao.relato && <a class="session-read" href={`/corvonescos/diario-de-bordo/${sessao.relato.slug}/`}>Ler o relato completo <span aria-hidden="true">→</span></a>}
                 <div class="session-chips">
                   {sessao.personagens?.map((slug) => <a href={`/corvonescos/personagens/${slug}/`}>{nomePersonagem(slug)}</a>)}
                   {sessao.vinculos?.map((slug) => <a href="/corvonescos/vinculos/">{nomeVinculo(slug)}</a>)}
@@ -75,28 +104,37 @@ const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
       {sessoes.length > 12 && <p class="empty-state" id="session-filter-empty" hidden>Nenhuma sessão corresponde a este personagem.</p>}
     </section>
     <section id="panel-misterios" class="diary-panel" role="tabpanel" aria-labelledby="tab-misterios" tabindex="0" hidden>
-      <div class="filter-list mystery-filters" role="group" aria-label="Filtrar mistérios por situação">
-        <button class="filter-button is-active" type="button" data-mystery-filter data-value="aberta">Em aberto</button>
-        <button class="filter-button" type="button" data-mystery-filter data-value="respondida">Respondidas</button>
-        <button class="filter-button" type="button" data-mystery-filter data-value="todas">Todas</button>
+      <p class="result-count"><span>{misterios.length}</span> {misterios.length === 1 ? "mistério" : "mistérios"}</p>
+      <div class="case-board" id="case-board">
+        <svg class="case-board__strings" aria-hidden="true"></svg>
+        <div class="case-board__grid">
+          {quadro.map((misterio) => misterio === null ? (
+            <div class="case-center" data-case-center aria-hidden="true">
+              <span class="case-pin"></span>
+              <img src="/images/corvonescos/simbolo-corvonescos.png" alt="" loading="lazy" />
+              <span>Casos dos Corvonescos</span>
+            </div>
+          ) : (
+            <article id={`misterio-${misterio.id}`} class:list={["case-note", `case-note--${misterio.status}`]} data-mystery-card data-ligacoes={misterio.ligacoes?.join(" ")}>
+              <span class="case-pin" aria-hidden="true"></span>
+              {misterio.foto ? (
+                <figure class="case-photo">
+                  <img src={misterio.foto.src} alt={misterio.foto.legenda} loading="lazy" style={misterio.foto.foco && `object-position:${misterio.foto.foco}`} />
+                  <figcaption>{misterio.foto.legenda}</figcaption>
+                </figure>
+              ) : <div class="case-photo case-photo--unknown" aria-hidden="true">?</div>}
+              <span class="case-status">{statusMisterio[misterio.status]}</span>
+              <h2>{misterio.status === "perdida" ? <s>{misterio.pergunta}</s> : misterio.pergunta}</h2>
+              {misterio.pistas && misterio.pistas.length > 0 && <ul>{misterio.pistas.map((pista) => <li>{pista}</li>)}</ul>}
+              {misterio.sessaoSurgiu !== undefined && <p class="case-session">Surgiu em <a href={`#sessao-${misterio.sessaoSurgiu}`} data-open-tab="sessoes">{rotuloPorNumero(misterio.sessaoSurgiu)}</a></p>}
+              {misterio.status === "respondida" && <>
+                {misterio.sessaoResposta !== undefined && <p class="case-session">Respondida em <a href={`#sessao-${misterio.sessaoResposta}`} data-open-tab="sessoes">{rotuloPorNumero(misterio.sessaoResposta)}</a></p>}
+                <p class="case-answer">{misterio.resposta}</p>
+              </>}
+            </article>
+          ))}
+        </div>
       </div>
-      <p class="result-count" aria-live="polite"><span id="mystery-count">{misterios.length}</span> mistérios</p>
-      <input class="visually-hidden" id="mystery-search" type="search" value="" aria-label="Buscar mistérios" />
-      <div class="mystery-grid">
-        {misterios.map((misterio) => (
-          <article class="section-card card-lift mystery-card" data-mystery-card data-status={misterio.status}>
-            <span class:list={["mystery-status", `mystery-status--${misterio.status}`]}>{misterio.status === "aberta" ? "Em aberto" : "Respondida"}</span>
-            <h2>{misterio.pergunta}</h2>
-            {misterio.pistas && misterio.pistas.length > 0 && <ul>{misterio.pistas.map((pista) => <li>{pista}</li>)}</ul>}
-            {misterio.sessaoSurgiu !== undefined && <p class="mystery-session">Surgiu na <a href={`#sessao-${misterio.sessaoSurgiu}`} data-open-tab="sessoes">sessão {misterio.sessaoSurgiu}</a></p>}
-            {misterio.status === "respondida" && <>
-              {misterio.sessaoResposta !== undefined && <p class="mystery-session">Respondida na <a href={`#sessao-${misterio.sessaoResposta}`} data-open-tab="sessoes">sessão {misterio.sessaoResposta}</a></p>}
-              <div class="mystery-answer"><span aria-hidden="true">◆</span><p>{misterio.resposta}</p></div>
-            </>}
-          </article>
-        ))}
-      </div>
-      <p class="empty-state" id="mystery-empty">Nenhum mistério neste filtro.</p>
     </section>
   </main>
   <script>
@@ -167,12 +205,34 @@ const sessoesOrdenadas = [...sessoes].sort((a, b) => b.numero - a.numero);
       });
     }
 
-    initCatalogFilter({
-      searchSelector: "#mystery-search",
-      cardSelector: "[data-mystery-card]",
-      countSelector: "#mystery-count",
-      emptySelector: "#mystery-empty",
-      filterGroups: [{ filterSelector: "[data-mystery-filter]", filterAttribute: "data-status", allValue: "todas", initialValue: "aberta" }],
-    });
+    // Fios do quadro: do brasão até cada ficha e entre mistérios ligados.
+    const board = document.querySelector<HTMLElement>("#case-board");
+    const strings = board?.querySelector<SVGSVGElement>(".case-board__strings");
+    const drawStrings = () => {
+      if (!board || !strings || board.offsetParent === null) return;
+      const area = board.getBoundingClientRect();
+      const pin = (element: Element | null) => {
+        const box = element?.querySelector(".case-pin")?.getBoundingClientRect();
+        return box && box.width > 0 ? { x: box.left + box.width / 2 - area.left - board.clientLeft, y: box.top + box.height / 2 - area.top - board.clientTop } : null;
+      };
+      const paths: SVGPathElement[] = [];
+      const tie = (from: Element | null, to: Element | null, kind: string) => {
+        const a = pin(from);
+        const b = pin(to);
+        if (!a || !b) return;
+        const sag = Math.min(26, Math.hypot(b.x - a.x, b.y - a.y) * 0.06);
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M${a.x} ${a.y} Q${(a.x + b.x) / 2} ${(a.y + b.y) / 2 + sag} ${b.x} ${b.y}`);
+        path.setAttribute("class", kind);
+        paths.push(path);
+      };
+      const center = board.querySelector("[data-case-center]");
+      board.querySelectorAll<HTMLElement>("[data-mystery-card]").forEach((note) => {
+        tie(center, note, "case-string");
+        note.dataset.ligacoes?.split(" ").filter(Boolean).forEach((id) => tie(note, document.getElementById(`misterio-${id}`), "case-string case-string--strong"));
+      });
+      strings.replaceChildren(...paths);
+    };
+    if (board) new ResizeObserver(drawStrings).observe(board);
   </script>
 </BaseLayout>

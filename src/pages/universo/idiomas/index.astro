@@ -1,0 +1,97 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import SectionIntro from "../../../components/SectionIntro.astro";
+import { idiomas } from "../../../data/idiomas";
+import "../../../styles/regras.css";
+import "../../../styles/corvonescos.css";
+import "../../../styles/idiomas.css";
+
+const grupos = [
+  { id: "mesa", titulo: "Representados por outra língua", descricao: "Na mesa, cada um destes idiomas é representado por uma língua já existente.", itens: idiomas.filter((item) => item.mesa) },
+  { id: "proprios", titulo: "Idiomas próprios", descricao: "Línguas próprias da campanha, sem correspondência com outra.", itens: idiomas.filter((item) => !item.mesa) },
+];
+---
+<BaseLayout
+  title="Idiomas do Mundo"
+  description="Os idiomas canonizados da Campanha RPG e a língua que representa cada um deles na mesa."
+>
+  <main class="section-shell">
+    <Breadcrumb items={[{ label: "Universo", href: "/universo/" }, { label: "Idiomas do Mundo" }]} />
+    <a class="back-link" href="/universo/">← Voltar ao Universo</a>
+    <SectionIntro
+      eyebrow="Universo"
+      title="Idiomas"
+      emphasis="do Mundo"
+      description="Os idiomas canonizados da campanha e a língua que representa cada um deles na mesa."
+    >
+      <div slot="art" class="intro-art-content">
+        <div class="book-emblem book-emblem--idiomas">
+          <svg class="book-emblem__stele" viewBox="0 0 112 148" aria-hidden="true">
+            <path class="stele-stone" d="M29 118V52c0-14 11-24 27-24 11 0 18 4 22 10l-3 7 8 5v68Z" />
+            <path d="M22 118h68v7H22Z" />
+            <path d="M34 65h44M34 90h44" opacity=".55" />
+            <path class="stele-runes" d="M42 43v15M42 45l6 4-6 4M54 43v15M54 50l7-7M54 50l7 8M69 47v11M65 51l4-4 4 4" />
+            <path d="M36 72c4-4 7 0 4 4s1 7 5 3M50 71v9M50 75c5-5 8 0 5 5M61 80c0-6 6-10 8-5s-6 5-5 1M73 71c4 2 4 7 0 9" />
+            <path d="M38 97h7M41.5 97v12M50 97v12h6M61 103a5 6 0 1 0 10 0 5 6 0 1 0-10 0M75 97v12" />
+            <path d="M78 38l-9 6 2 6" opacity=".6" />
+            <path class="stele-spark" d="M24 24v10M19 29h10M92 26v8M88 30h8M95 88v8M91 92h8" />
+          </svg>
+        </div>
+        <span>Vozes · Runas · Povos</span>
+      </div>
+    </SectionIntro>
+
+    <section class="catalog-controls" aria-label="Busca de idiomas">
+      <label class="search-field">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="idioma-search" type="search" placeholder="Buscar por idioma ou língua da mesa..." autocomplete="off" />
+      </label>
+      <p class="result-count" aria-live="polite"><span id="idioma-count">{idiomas.length}</span> <span id="idioma-count-label">idiomas</span></p>
+    </section>
+
+    <div class="idiomas">
+      {grupos.map((grupo) => (
+        <section class="idiomas-grupo" data-idioma-grupo aria-labelledby={`idiomas-${grupo.id}`}>
+          <header>
+            <h2 id={`idiomas-${grupo.id}`}>{grupo.titulo}</h2>
+            <p>{grupo.descricao}</p>
+          </header>
+          <ul>
+            {grupo.itens.map((item) => (
+              <li class="section-card idioma-card" data-idioma data-search={[item.nome, item.outroNome, item.mesa ?? "Idioma próprio"].filter(Boolean).join(" ")}>
+                <h3>{item.nome}{item.outroNome && <small>{item.outroNome}</small>}</h3>
+                <p>{item.mesa ? <><span class="visually-hidden">Na mesa: </span>{item.mesa}</> : "Idioma próprio"}</p>
+                {item.tradutor && <a href={item.tradutor} target="_blank" rel="noopener noreferrer" aria-label={`Abrir tradutor de ${item.nome} (abre em nova aba)`}>Abrir tradutor <span aria-hidden="true">↗</span></a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="empty-state" id="idioma-empty" hidden>Nenhum idioma encontrado.</p>
+    </div>
+  </main>
+  <script>
+    const normalizar = (texto: string) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const search = document.querySelector<HTMLInputElement>("#idioma-search");
+    const count = document.querySelector<HTMLElement>("#idioma-count");
+    const countLabel = document.querySelector<HTMLElement>("#idioma-count-label");
+    const empty = document.querySelector<HTMLElement>("#idioma-empty");
+    search?.addEventListener("input", () => {
+      const busca = normalizar(search.value.trim());
+      let total = 0;
+      document.querySelectorAll<HTMLElement>("[data-idioma-grupo]").forEach((grupo) => {
+        let visiveis = 0;
+        grupo.querySelectorAll<HTMLElement>("[data-idioma]").forEach((item) => {
+          item.hidden = !normalizar(item.dataset.search ?? "").includes(busca);
+          if (!item.hidden) visiveis += 1;
+        });
+        grupo.hidden = visiveis === 0;
+        total += visiveis;
+      });
+      if (count) count.textContent = String(total);
+      if (countLabel) countLabel.textContent = total === 1 ? "idioma" : "idiomas";
+      if (empty) empty.hidden = total > 0;
+    });
+  </script>
+</BaseLayout>

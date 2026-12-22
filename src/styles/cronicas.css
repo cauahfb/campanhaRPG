@@ -344,3 +344,6 @@
 @media (prefers-reduced-motion: reduce) {
   .nemo-trigger { transition: none; }
 }
+
+/* Assinatura dos relatos do Diário de Bordo */
+.cronica-corpo .diario-assinatura { margin-top: 28px; color: var(--gold-bright); font-style: italic; text-align: right; }

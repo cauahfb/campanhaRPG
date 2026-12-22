@@ -143,18 +143,18 @@ export const personagens: Personagem[] = [
     },
   },
   {
-    slug: "dhalia",
-    nome: "Dhalia",
+    slug: "dahlia",
+    nome: "Dahlia",
     status: "Ativo",
     raca: "Humano",
     altura: "1,75 m",
     idade: "27 anos",
     comidaFavorita: "Panquecas",
     classes: [{ nome: "Ainda não descoberto", subclasse: "Ainda não descoberta" }],
-    imagem: "/images/personagens/dhalia.png",
+    imagem: "/images/personagens/dahlia.png",
     temas: {
-      epico: [{ titulo: "Fairy Tail - Erza Scarlet - Theme", arquivo: "/audio/personagens/dhalia/tema-epico.mp3" }],
-      morte: [{ titulo: "Fairy Tail - Shukumei", arquivo: "/audio/personagens/dhalia/tema-morte.mp3" }],
+      epico: [{ titulo: "Fairy Tail - Erza Scarlet - Theme", arquivo: "/audio/personagens/dahlia/tema-epico.mp3" }],
+      morte: [{ titulo: "Fairy Tail - Shukumei", arquivo: "/audio/personagens/dahlia/tema-morte.mp3" }],
     },
   },
   {

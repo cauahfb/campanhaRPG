@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../../components/Breadcrumb.astro";
+import { rotuloSessao, sessoes } from "../../../data/sessoes";
+import type { Sessao } from "../../../data/sessoes";
+import { personagens } from "../../../data/personagens";
+import { formatarInline } from "../../../scripts/doc-texto";
+import "../../../styles/regras.css";
+import "../../../styles/corvonescos.css";
+import "../../../styles/cronicas.css";
+
+interface Props { sessao: Sessao }
+
+export function getStaticPaths() {
+  return sessoes
+    .filter((sessao) => sessao.relato)
+    .map((sessao) => ({ params: { slug: sessao.relato!.slug }, props: { sessao } }));
+}
+
+const textos = import.meta.glob<string>("../../../content/diarios/*.md", { query: "?raw", import: "default", eager: true });
+
+const { sessao } = Astro.props as Props;
+const relato = sessao.relato!;
+const texto = textos[`../../../content/diarios/${relato.slug}.md`];
+if (!texto) throw new Error(`Relato não encontrado: src/content/diarios/${relato.slug}.md`);
+const paragrafos = texto.split(/\r?\n\s*\r?\n/).map((bloco) => bloco.trim()).filter(Boolean);
+const autor = personagens.find((item) => item.slug === relato.autorSlug);
+const base = "/corvonescos/diario-de-bordo/";
+---
+<BaseLayout title={`${sessao.titulo} | Diário de Bordo`} description={sessao.resumo} searchType="Diário" type="article">
+  <main class="section-shell section-shell--detail">
+    <Breadcrumb items={[{ label: "Os Corvonescos", href: "/corvonescos/" }, { label: "Diário de Bordo", href: base }, { label: sessao.titulo }]} />
+    <a class="back-link" href={`${base}#sessao-${sessao.numero}`}>← Voltar ao Diário de Bordo</a>
+    <article class="cronica-leitura diario-leitura">
+      <header>
+        <span class="cronica-meta">{rotuloSessao(sessao)}</span>
+        <h1>{sessao.titulo}</h1>
+        {sessao.autor && (
+          <div class="cronica-assinatura">
+            {autor?.imagem && <img src={autor.imagem} alt="" width="48" height="48" loading="lazy" />}
+            <span>Escrito por <strong>{sessao.autor}</strong></span>
+          </div>
+        )}
+      </header>
+      <div class="cronica-corpo">
+        {paragrafos.map((paragrafo) => <p set:html={formatarInline(paragrafo.replace(/\s*\n\s*/g, " "))} />)}
+        {relato.assinatura && <p class="diario-assinatura">- {relato.assinatura}</p>}
+      </div>
+    </article>
+  </main>
+</BaseLayout>

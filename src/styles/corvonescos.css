@@ -562,7 +562,6 @@
 .session-questions strong { color: var(--gold); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .session-questions p { margin: 7px 0; }
 .session-questions a { color: var(--gold-bright); font-size: 10px; text-decoration: none; }
-.mystery-filters { margin: 0 0 12px; }
 .mystery-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

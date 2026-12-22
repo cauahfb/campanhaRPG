@@ -522,7 +522,7 @@ export const contratoGrandeConselhoLuskan: Documento = {
         "RODERIC BELLADONNA",
         "Representante do Conclave Belladonna no Conselho de Luskan",
         "TESTEMUNHAS",
-        "Primeira testemunha: Dhalia",
+        "Primeira testemunha: Dahlia",
         "Segunda testemunha: Drazim Al' Karev",
         "◆",
         "ADMINISTRAÇÃO DE LUSKAN — CONCLAVE BELLADONNA",

@@ -1,5 +1,7 @@
 import type { HubItem } from "./hub";
 import { documentos } from "./documentos";
+import { termos } from "./termos";
+import { idiomas } from "./idiomas";
 
 export const universoHub: HubItem[] = [
   {
@@ -58,6 +60,18 @@ export const universoHub: HubItem[] = [
     href: "/universo/termos-e-conceitos/",
     icon: "book-open",
     eyebrow: "Conhecimento",
+    count: termos.length,
+    countLabel: termos.length === 1 ? "termo" : "termos",
+    status: "available",
+  },
+  {
+    title: "Idiomas do Mundo",
+    description: "Consulte os idiomas canonizados da campanha e a língua que representa cada um deles na mesa.",
+    href: "/universo/idiomas/",
+    icon: "languages",
+    eyebrow: "Línguas",
+    count: idiomas.length,
+    countLabel: idiomas.length === 1 ? "idioma" : "idiomas",
     status: "available",
   },
 ];

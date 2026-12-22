@@ -7,7 +7,8 @@ export type HubIcon =
   | "flask-conical"
   | "map"
   | "file-text"
-  | "hammer";
+  | "hammer"
+  | "languages";
 
 
 export interface HubItem {
