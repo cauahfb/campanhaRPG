@@ -366,6 +366,7 @@
   line-height: 1.75;
 }
 .vinculo-dialog-music[hidden] { display: none; }
+.vinculo-dialog-music > div + h3 { margin-top: 14px; }
 .vinculo-dialog-music-links {
  display: flex;
  flex-wrap: wrap;

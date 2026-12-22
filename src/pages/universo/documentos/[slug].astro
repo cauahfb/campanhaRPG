@@ -6,7 +6,7 @@ import DocumentoBloco from "../../../components/DocumentoBloco.astro";
 import TrackPlayer from "../../../components/TrackPlayer.astro";
 import { documentos, documentosOrdenados, situacaoPorId, tipoPorId } from "../../../data/documentos";
 import type { Documento } from "../../../data/documentos";
-import { personagens } from "../../../data/personagens";
+import { personagens, rotuloStatus } from "../../../data/personagens";
 import { vinculos } from "../../../data/vinculos";
 import { formatarInline, idDaSecao, semMarcacao } from "../../../scripts/doc-texto";
 import "../../../styles/regras.css";
@@ -100,7 +100,7 @@ const temSumario = secoes.filter((secao) => secao.nivel).length >= 3;
                     class="doc-chip"
                     data-doc-personagem
                     data-personagem-nome={personagemRelacionado?.nome ?? nomePersonagem(slug)}
-                    data-personagem-status={personagemRelacionado?.status ?? ""}
+                    data-personagem-status={personagemRelacionado ? rotuloStatus(personagemRelacionado) : ""}
                     data-personagem-raca={personagemRelacionado?.raca ?? ""}
                     data-personagem-imagem={personagemRelacionado?.imagem ?? ""}
                     data-personagem-ficha={`/corvonescos/personagens/${slug}/`}
@@ -225,16 +225,15 @@ const temSumario = secoes.filter((secao) => secao.nivel).length >= 3;
           <h3>Localização inicial</h3>
           <p></p>
         </div>
-        <div class="doc-catalog-dialog-music" hidden>
-          <h3>Autor de:</h3>
-          <div></div>
-        </div>
+        <div class="doc-catalog-dialog-music" hidden></div>
         <blockquote class="doc-catalog-dialog-note" hidden><span>Nota do Mestre</span><p></p></blockquote>
         <a class="doc-catalog-dialog-link" hidden>Ver ficha completa</a>
       </div>
     </div>
   </dialog>
   <script>
+    import { preencherMusicas } from "../../../scripts/vinculo-musicas";
+
     const dialog = document.querySelector<HTMLDialogElement>(".doc-catalog-dialog");
     const close = dialog?.querySelector<HTMLButtonElement>(".doc-catalog-dialog-close");
     const image = dialog?.querySelector<HTMLImageElement>(".doc-catalog-dialog-image img");
@@ -245,7 +244,6 @@ const temSumario = secoes.filter((secao) => secao.nivel).length >= 3;
     const location = dialog?.querySelector<HTMLElement>(".doc-catalog-dialog-location p");
     const locationSection = dialog?.querySelector<HTMLElement>(".doc-catalog-dialog-location");
     const musicSection = dialog?.querySelector<HTMLElement>(".doc-catalog-dialog-music");
-    const musicLinks = dialog?.querySelector<HTMLElement>(".doc-catalog-dialog-music > div");
     const note = dialog?.querySelector<HTMLElement>(".doc-catalog-dialog-note");
     const link = dialog?.querySelector<HTMLAnchorElement>(".doc-catalog-dialog-link");
 
@@ -284,21 +282,7 @@ const temSumario = secoes.filter((secao) => secao.nivel).length >= 3;
             note.hidden = true;
           }
         }
-        if (musicSection && musicLinks) {
-          const musicas = JSON.parse(source.dataset.vinculoMusicas ?? "[]") as { titulo: string; slug: string }[];
-          musicLinks.replaceChildren();
-          if (musicas.length > 0) {
-            musicSection.hidden = false;
-            musicas.forEach((musica) => {
-              const musicLink = document.createElement("a");
-              musicLink.href = `/universo/documentos/${musica.slug}/`;
-              musicLink.textContent = musica.titulo;
-              musicLinks.append(musicLink);
-            });
-          } else {
-            musicSection.hidden = true;
-          }
-        }
+        if (musicSection) preencherMusicas(musicSection, source.dataset.vinculoMusicas);
       } else {
         locationSection.hidden = true;
         if (note) note.hidden = true;

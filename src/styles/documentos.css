@@ -323,6 +323,7 @@
 .doc-catalog-dialog-music[hidden],
 .doc-catalog-dialog-note[hidden],
 .doc-catalog-dialog-link[hidden] { display: none; }
+.doc-catalog-dialog-music > div + h3 { margin-top: 14px; }
 .doc-catalog-dialog-music > div { display: flex; flex-wrap: wrap; gap: 7px; }
 .doc-catalog-dialog-music a {
   padding: 6px 10px;

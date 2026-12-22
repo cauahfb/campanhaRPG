@@ -2,7 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SectionIntro from "../../../components/SectionIntro.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
-import { personagens } from "../../../data/personagens";
+import { personagens, rotuloStatus } from "../../../data/personagens";
 import "../../../styles/corvonescos.css";
 
 const grupos = ["Ativo", "Ex-Integrante", "Falecido"] as const;
@@ -28,7 +28,7 @@ const grupos = ["Ativo", "Ex-Integrante", "Falecido"] as const;
                     : <span class="character-placeholder" aria-hidden="true">{personagem.nome.charAt(0)}</span>}
                 </div>
                 <div class="character-card-copy">
-                  <span class="character-status">{personagem.status}</span>
+                  <span class="character-status">{rotuloStatus(personagem)}</span>
                   <h2>{personagem.nome}</h2>
                   {personagem.classes.length > 0 && <span class="character-meta">{personagem.classes.map((classe) => classe.nome).join(" · ")}</span>}
                   <span class="character-open">Ver dossiê <span aria-hidden="true">→</span></span>

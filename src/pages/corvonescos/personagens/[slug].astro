@@ -2,7 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
 import TrackPlayer from "../../../components/TrackPlayer.astro";
-import { personagens } from "../../../data/personagens";
+import { personagens, rotuloStatus } from "../../../data/personagens";
 import type { Personagem } from "../../../data/personagens";
 import { vinculos } from "../../../data/vinculos";
 import { rotuloSessao, sessoes } from "../../../data/sessoes";
@@ -43,7 +43,7 @@ const faixas = personagem.status === "Ativo"
           : <span aria-hidden="true">{personagem.nome.charAt(0)}</span>}
       </div>
       <div class="rule-detail-heading character-profile-heading character-dossier-body">
-        <span class="character-status character-status--detail">{personagem.status}</span>
+        <span class="character-status character-status--detail">{rotuloStatus(personagem)}</span>
         <h1>{personagem.nome}</h1>
         <dl class="character-identity" aria-label={`Dados de ${personagem.nome}`}>
           <div><dt>Raça</dt><dd>{personagem.raca || "—"}</dd></div>

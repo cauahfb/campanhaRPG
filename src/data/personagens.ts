@@ -7,6 +7,8 @@ export interface Personagem {
   slug: string;
   nome: string;
   status: "Ativo" | "Ex-Integrante" | "Falecido";
+  /** Exibe o status no feminino ("Ativa", "Falecida"). */
+  feminino?: boolean;
   raca: string;
   altura: string;
   idade: string;
@@ -19,6 +21,10 @@ export interface Personagem {
     morte?: { titulo: string; arquivo: string }[];
   };
 }
+
+/** Status concordando com o personagem. "Ex-Integrante" serve para os dois gêneros. */
+export const rotuloStatus = ({ status, feminino }: Personagem): string =>
+  feminino ? status.replace(/o$/, "a") : status;
 
 export const personagens: Personagem[] = [
   {
@@ -73,6 +79,7 @@ export const personagens: Personagem[] = [
   },
   {
     slug: "corvalina",
+    feminino: true,
     nome: "Corvalina Nightveil",
     status: "Ativo",
     raca: "Shadar-kai",
@@ -144,13 +151,14 @@ export const personagens: Personagem[] = [
   },
   {
     slug: "dahlia",
+    feminino: true,
     nome: "Dahlia",
     status: "Ativo",
-    raca: "Humano",
+    raca: "Humana",
     altura: "1,75 m",
     idade: "27 anos",
     comidaFavorita: "Panquecas",
-    classes: [{ nome: "Ainda não descoberto", subclasse: "Ainda não descoberta" }],
+    classes: [{ nome: "Ainda não descoberta", subclasse: "Ainda não descoberta" }],
     imagem: "/images/personagens/dahlia.png",
     temas: {
       epico: [{ titulo: "Fairy Tail - Erza Scarlet - Theme", arquivo: "/audio/personagens/dahlia/tema-epico.mp3" }],
